@@ -34,19 +34,19 @@
 <main><section class="card" id="card" aria-live="polite"></section></main>
 <script>
 const states = [
-  ['Menunggu','wait','Menunggu pembayaran','Selesaikan pembayaran QRIS atau VA sebelum [batas waktu].',['Cek status','Ganti metode bayar']],
-  ['Diproses','wait','Pembayaran sedang dicek','Jangan bayar ulang. Kami kirim hasilnya lewat SMS dan email.',['Cek status','Kembali ke beranda']],
-  ['Pulsa kurang','bad','Pulsa tidak cukup','Tidak ada pulsa yang terpotong. Isi pulsa atau pilih metode lain.',['Pilih metode lain','Coba lagi']],
-  ['Gagal','bad','Pembayaran gagal','Tidak ada tagihan yang dibuat. Silakan coba lagi.',['Coba lagi','Pilih metode lain']],
-  ['Kedaluwarsa','bad','Waktu pembayaran habis','Waktu habis, silakan pesan lagi. Kalau kamu terlanjur membayar, uangnya dikembalikan.',['Pesan lagi','Kembali ke aplikasi']],
-  ['Berhasil','ok','Pembayaran diterima','Kami sedang mengaktifkan akses kamu.',['Lihat hasil']]
+  ['Menunggu','wait','Selesaikan pembayaran','Bayar Rp9.500 sebelum 14.30 WIB.',['Cek status','Ganti cara bayar']],
+  ['Diproses','wait','Pembayaran sedang dicek','Jangan bayar lagi. Hasilnya kami kirim lewat email dan SMS.',['Cek status']],
+  ['Pulsa kurang','bad','Pulsa tidak cukup','Isi pulsa dulu, atau pilih cara bayar lain.',['Pilih cara bayar lain','Coba lagi']],
+  ['Gagal','bad','Pembayaran gagal','E-wallet menolak pembayaran ini. Pilih cara bayar lain, atau coba lagi.',['Pilih cara bayar lain','Coba lagi']],
+  ['Kedaluwarsa','bad','Waktu bayar habis','Pesan lagi untuk melanjutkan. Kalau kamu telanjur bayar, uangnya kami kembalikan.',['Pesan lagi']],
+  ['Diterima','ok','Pembayaran diterima','Aksesmu sedang diaktifkan.',[]]
 ];
 const nav = document.getElementById('nav'), card = document.getElementById('card');
 function show(i){
   const [, tone, title, text, actions] = states[i];
   [...nav.children].forEach((b,n)=>b.setAttribute('aria-pressed', n===i));
   card.innerHTML = `<span class="tag ${tone}">${states[i][0]}</span><h1>${title}</h1><p>${text}</p>
-    <dl><dt>Aplikasi</dt><dd>BahasaKu AI</dd><dt>Paket</dt><dd>Basic 7 Hari</dd><dt>Total</dt><dd>Rp 9.500</dd><dt>No. pesanan</dt><dd>[contoh]</dd></dl>` +
+    <dl><dt>Aplikasi</dt><dd>BahasaKu AI</dd><dt>Paket</dt><dd>Paket 7 hari</dd><dt>Total</dt><dd>Rp9.500</dd><dt>No. pesanan</dt><dd>[contoh]</dd></dl>` +
     actions.map((a,n)=>`<button class="act ${n?'':'main'}" type="button">${a}</button>`).join('');
 }
 states.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s[0];b.onclick=()=>show(i);nav.append(b)});

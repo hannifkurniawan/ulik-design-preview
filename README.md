@@ -13,5 +13,6 @@ Open: https://hannifkurniawan.github.io/ulik-design-preview/
 | Screens 3: get access | `store/activation/` |
 | Screens 4: sign in and purchases | `store/accounts/` |
 | Payment status simulation | `store/payment-states/` |
+| Clickable prototype, wave 1 | `store/wave-1/` |
 
 These files are copies. Change the originals first, then publish again; do not edit them here.
